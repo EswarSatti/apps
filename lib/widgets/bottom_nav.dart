@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../constants/sourcing_constants.dart';
 import '../theme/app_theme.dart';
+import '../utils/common_ui.dart';
 
 class CustomBottomNav extends StatelessWidget {
   final String activeSection;
@@ -115,8 +116,12 @@ class _BottomNavContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = AppTheme.isDark(context);
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
     return Container(
-      padding: const EdgeInsets.only(bottom: 24, top: 12),
+      padding: EdgeInsets.only(
+        bottom: bottomPadding > 0 ? bottomPadding + 8 : 16,
+        top: 12,
+      ),
       decoration: BoxDecoration(
         color: isDark
             ? AppTheme.darkSurface.withAlpha(230)
@@ -176,14 +181,25 @@ class _BottomNavItem extends StatelessWidget {
             child: Icon(
               icon,
               color: isActive ? activeColor : inactiveColor,
-              size: 20,
+              size: CommonUI.getFontSize(
+                context,
+                factor: 0.025,
+                min: 16.0,
+                max: 18.0,
+              ),
             ),
           ),
           const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
-              fontSize: 10,
+              // fontSize: 10,
+              fontSize: CommonUI.getFontSize(
+                context,
+                factor: 0.025,
+                min: 8.0,
+                max: 10.0,
+              ),
               fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
               color: isActive ? activeColor : inactiveColor,
             ),

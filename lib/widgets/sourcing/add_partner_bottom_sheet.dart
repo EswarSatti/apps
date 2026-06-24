@@ -6,7 +6,8 @@ class AddChannelPartnerBottomSheet extends StatefulWidget {
   const AddChannelPartnerBottomSheet({super.key});
 
   @override
-  State<AddChannelPartnerBottomSheet> createState() => _AddChannelPartnerBottomSheetState();
+  State<AddChannelPartnerBottomSheet> createState() =>
+      _AddChannelPartnerBottomSheetState();
 
   static void show(BuildContext context) {
     showModalBottomSheet(
@@ -18,7 +19,8 @@ class AddChannelPartnerBottomSheet extends StatefulWidget {
   }
 }
 
-class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSheet> {
+class _AddChannelPartnerBottomSheetState
+    extends State<AddChannelPartnerBottomSheet> {
   int _currentStep = 1;
   final int _totalSteps = 7;
 
@@ -69,6 +71,8 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final isDark = AppTheme.isDark(context);
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
       decoration: BoxDecoration(
@@ -105,7 +109,7 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
           ),
 
           // Footer
-          _buildFooter(),
+          _buildFooter(context, bottomPadding, isDark),
         ],
       ),
     );
@@ -117,13 +121,41 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
     Color color = AppTheme.blue500;
 
     switch (_currentStep) {
-      case 1: title = 'Basic Details'; icon = LucideIcons.user; color = AppTheme.blue500; break;
-      case 2: title = 'Location & Address'; icon = LucideIcons.mapPin; color = AppTheme.orange500; break;
-      case 3: title = 'Partner Config'; icon = LucideIcons.settings; color = AppTheme.violet500; break;
-      case 4: title = 'Documents'; icon = LucideIcons.fileText; color = AppTheme.emerald500; break;
-      case 5: title = 'Access Control'; icon = LucideIcons.smartphone; color = AppTheme.teal500; break;
-      case 6: title = 'Bank Details'; icon = LucideIcons.creditCard; color = AppTheme.amber500; break;
-      case 7: title = 'Team Assignment'; icon = LucideIcons.users; color = AppTheme.rose500; break;
+      case 1:
+        title = 'Basic Details';
+        icon = LucideIcons.user;
+        color = AppTheme.blue500;
+        break;
+      case 2:
+        title = 'Location & Address';
+        icon = LucideIcons.mapPin;
+        color = AppTheme.orange500;
+        break;
+      case 3:
+        title = 'Partner Config';
+        icon = LucideIcons.settings;
+        color = AppTheme.violet500;
+        break;
+      case 4:
+        title = 'Documents';
+        icon = LucideIcons.fileText;
+        color = AppTheme.emerald500;
+        break;
+      case 5:
+        title = 'Access Control';
+        icon = LucideIcons.smartphone;
+        color = AppTheme.teal500;
+        break;
+      case 6:
+        title = 'Bank Details';
+        icon = LucideIcons.creditCard;
+        color = AppTheme.amber500;
+        break;
+      case 7:
+        title = 'Team Assignment';
+        icon = LucideIcons.users;
+        color = AppTheme.rose500;
+        break;
     }
 
     return Padding(
@@ -183,7 +215,9 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
         color: AppTheme.cardOf(context).withAlpha(100),
-        border: Border(bottom: BorderSide(color: AppTheme.borderOf(context).withAlpha(50))),
+        border: Border(
+          bottom: BorderSide(color: AppTheme.borderOf(context).withAlpha(50)),
+        ),
       ),
       child: Row(
         children: List.generate(_totalSteps, (index) {
@@ -196,11 +230,11 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
               height: 4,
               margin: EdgeInsets.only(right: index == _totalSteps - 1 ? 0 : 4),
               decoration: BoxDecoration(
-                color: isCompleted 
-                    ? AppTheme.emerald500 
-                    : isActive 
-                        ? AppTheme.blue500 
-                        : AppTheme.borderOf(context).withAlpha(80),
+                color: isCompleted
+                    ? AppTheme.emerald500
+                    : isActive
+                    ? AppTheme.blue500
+                    : AppTheme.borderOf(context).withAlpha(80),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -212,14 +246,22 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
 
   Widget _buildCurrentStep() {
     switch (_currentStep) {
-      case 1: return _buildStep1();
-      case 2: return _buildStep2();
-      case 3: return _buildStep3();
-      case 4: return _buildStep4();
-      case 5: return _buildStep5();
-      case 6: return _buildStep6();
-      case 7: return _buildStep7();
-      default: return const SizedBox();
+      case 1:
+        return _buildStep1();
+      case 2:
+        return _buildStep2();
+      case 3:
+        return _buildStep3();
+      case 4:
+        return _buildStep4();
+      case 5:
+        return _buildStep5();
+      case 6:
+        return _buildStep6();
+      case 7:
+        return _buildStep7();
+      default:
+        return const SizedBox();
     }
   }
 
@@ -387,9 +429,21 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
   Widget _buildStep5() {
     return Column(
       children: [
-        _buildAccessCard('yes', 'Enable Mobile Access', 'Full app features enabled', LucideIcons.smartphone, AppTheme.emerald500),
+        _buildAccessCard(
+          'yes',
+          'Enable Mobile Access',
+          'Full app features enabled',
+          LucideIcons.smartphone,
+          AppTheme.emerald500,
+        ),
         const SizedBox(height: 12),
-        _buildAccessCard('no', 'No Mobile Access', 'Web portal only', LucideIcons.xCircle, AppTheme.rose500),
+        _buildAccessCard(
+          'no',
+          'No Mobile Access',
+          'Web portal only',
+          LucideIcons.xCircle,
+          AppTheme.rose500,
+        ),
       ],
     );
   }
@@ -397,13 +451,33 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
   Widget _buildStep6() {
     return Column(
       children: [
-        _buildTextField(label: 'Bank Name', field: 'bankName', icon: LucideIcons.landmark, iconColor: AppTheme.blue500),
+        _buildTextField(
+          label: 'Bank Name',
+          field: 'bankName',
+          icon: LucideIcons.landmark,
+          iconColor: AppTheme.blue500,
+        ),
         const SizedBox(height: 16),
-        _buildTextField(label: 'Account Number', field: 'accountNo', icon: LucideIcons.hash, iconColor: AppTheme.violet500),
+        _buildTextField(
+          label: 'Account Number',
+          field: 'accountNo',
+          icon: LucideIcons.hash,
+          iconColor: AppTheme.violet500,
+        ),
         const SizedBox(height: 16),
-        _buildTextField(label: 'Branch', field: 'branch', icon: LucideIcons.mapPin, iconColor: AppTheme.orange500),
+        _buildTextField(
+          label: 'Branch',
+          field: 'branch',
+          icon: LucideIcons.mapPin,
+          iconColor: AppTheme.orange500,
+        ),
         const SizedBox(height: 16),
-        _buildTextField(label: 'IFSC Code', field: 'ifscCode', icon: LucideIcons.fileText, iconColor: AppTheme.emerald500),
+        _buildTextField(
+          label: 'IFSC Code',
+          field: 'ifscCode',
+          icon: LucideIcons.fileText,
+          iconColor: AppTheme.emerald500,
+        ),
       ],
     );
   }
@@ -411,19 +485,35 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
   Widget _buildStep7() {
     return Column(
       children: [
-        _buildTextField(label: 'Assign Role', field: 'role', icon: LucideIcons.briefcase, iconColor: AppTheme.rose500),
+        _buildTextField(
+          label: 'Assign Role',
+          field: 'role',
+          icon: LucideIcons.briefcase,
+          iconColor: AppTheme.rose500,
+        ),
         const SizedBox(height: 20),
         const Text('Implementation of multi-select list will be here'),
       ],
     );
   }
 
-  Widget _buildFooter() {
+  Widget _buildFooter(BuildContext context, double bottomPadding, bool isDark) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 12,
+        bottom: bottomPadding > 0 ? bottomPadding + 8 : 16,
+      ),
       decoration: BoxDecoration(
-        color: AppTheme.cardOf(context),
-        border: Border(top: BorderSide(color: AppTheme.borderOf(context).withAlpha(50))),
+        color: isDark
+            ? AppTheme.darkSurface.withAlpha(230)
+            : AppTheme.cardOf(context).withAlpha(248),
+        border: Border(
+          top: BorderSide(
+            color: AppTheme.borderOf(context).withAlpha(isDark ? 200 : 230),
+          ),
+        ),
       ),
       child: Row(
         children: [
@@ -435,7 +525,9 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
                   onPressed: _prevStep,
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                     side: BorderSide(color: AppTheme.borderOf(context)),
                   ),
                   child: const Text('Back'),
@@ -445,21 +537,40 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
           Expanded(
             flex: 2,
             child: ElevatedButton(
-              onPressed: _currentStep == _totalSteps ? () => Navigator.of(context).pop() : _nextStep,
+              onPressed: _currentStep == _totalSteps
+                  ? () => Navigator.of(context).pop()
+                  : _nextStep,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _currentStep == _totalSteps ? AppTheme.emerald500 : AppTheme.blue500,
+                backgroundColor: _currentStep == _totalSteps
+                    ? AppTheme.emerald500
+                    : AppTheme.blue500,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 elevation: 4,
-                shadowColor: (_currentStep == _totalSteps ? AppTheme.emerald500 : AppTheme.blue500).withAlpha(100),
+                shadowColor:
+                    (_currentStep == _totalSteps
+                            ? AppTheme.emerald500
+                            : AppTheme.blue500)
+                        .withAlpha(100),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(_currentStep == _totalSteps ? 'Submit Application' : 'Next Step'),
+                  Text(
+                    _currentStep == _totalSteps
+                        ? 'Submit Application'
+                        : 'Next Step',
+                  ),
                   const SizedBox(width: 8),
-                  Icon(_currentStep == _totalSteps ? LucideIcons.check : LucideIcons.arrowRight, size: 18),
+                  Icon(
+                    _currentStep == _totalSteps
+                        ? LucideIcons.check
+                        : LucideIcons.arrowRight,
+                    size: 18,
+                  ),
                 ],
               ),
             ),
@@ -498,7 +609,10 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
             ),
             if (required) ...[
               const SizedBox(width: 4),
-              const Text('*', style: TextStyle(color: Colors.red, fontSize: 14)),
+              const Text(
+                '*',
+                style: TextStyle(color: Colors.red, fontSize: 14),
+              ),
             ],
           ],
         ),
@@ -507,17 +621,27 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
           maxLines: maxLines,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(color: AppTheme.textSecondaryOf(context).withAlpha(100), fontSize: 14),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            hintStyle: TextStyle(
+              color: AppTheme.textSecondaryOf(context).withAlpha(100),
+              fontSize: 14,
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
             filled: true,
             fillColor: AppTheme.cardOf(context).withAlpha(100),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppTheme.borderOf(context).withAlpha(60)),
+              borderSide: BorderSide(
+                color: AppTheme.borderOf(context).withAlpha(60),
+              ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppTheme.borderOf(context).withAlpha(60)),
+              borderSide: BorderSide(
+                color: AppTheme.borderOf(context).withAlpha(60),
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
@@ -558,9 +682,14 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
               decoration: BoxDecoration(
                 color: AppTheme.cardOf(context).withAlpha(150),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppTheme.borderOf(context).withAlpha(60)),
+                border: Border.all(
+                  color: AppTheme.borderOf(context).withAlpha(60),
+                ),
               ),
-              child: const Text('+91', style: TextStyle(fontWeight: FontWeight.w600)),
+              child: const Text(
+                '+91',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -568,12 +697,17 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
                   hintText: '10 digit number',
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
                   filled: true,
                   fillColor: AppTheme.cardOf(context).withAlpha(100),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: AppTheme.borderOf(context).withAlpha(60)),
+                    borderSide: BorderSide(
+                      color: AppTheme.borderOf(context).withAlpha(60),
+                    ),
                   ),
                 ),
               ),
@@ -607,10 +741,14 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
                   margin: EdgeInsets.only(right: g == 'others' ? 0 : 8),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
-                    color: isSelected ? AppTheme.blue500.withAlpha(20) : AppTheme.cardOf(context).withAlpha(100),
+                    color: isSelected
+                        ? AppTheme.blue500.withAlpha(20)
+                        : AppTheme.cardOf(context).withAlpha(100),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isSelected ? AppTheme.blue500 : AppTheme.borderOf(context).withAlpha(60),
+                      color: isSelected
+                          ? AppTheme.blue500
+                          : AppTheme.borderOf(context).withAlpha(60),
                       width: isSelected ? 1.5 : 1,
                     ),
                   ),
@@ -619,7 +757,9 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
                       g[0].toUpperCase() + g.substring(1),
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: isSelected ? AppTheme.blue500 : AppTheme.textPrimaryOf(context),
+                        color: isSelected
+                            ? AppTheme.blue500
+                            : AppTheme.textPrimaryOf(context),
                       ),
                     ),
                   ),
@@ -636,87 +776,162 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildTypeCard('freelancer', 'Freelancer', 'Individual solo partner', LucideIcons.user, AppTheme.violet500),
+        _buildTypeCard(
+          'freelancer',
+          'Freelancer',
+          'Individual solo partner',
+          LucideIcons.user,
+          AppTheme.violet500,
+        ),
         const SizedBox(height: 12),
-        _buildTypeCard('firm', 'Firm', 'Associated with a CP firm', LucideIcons.building, AppTheme.blue500),
+        _buildTypeCard(
+          'firm',
+          'Firm',
+          'Associated with a CP firm',
+          LucideIcons.building,
+          AppTheme.blue500,
+        ),
       ],
     );
   }
 
-  Widget _buildTypeCard(String type, String title, String desc, IconData icon, Color color) {
+  Widget _buildTypeCard(
+    String type,
+    String title,
+    String desc,
+    IconData icon,
+    Color color,
+  ) {
     final isSelected = _formData['partnerType'] == type;
     return GestureDetector(
       onTap: () => setState(() => _formData['partnerType'] = type),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? color.withAlpha(15) : AppTheme.cardOf(context).withAlpha(100),
+          color: isSelected
+              ? color.withAlpha(15)
+              : AppTheme.cardOf(context).withAlpha(100),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? color : AppTheme.borderOf(context).withAlpha(60),
+            color: isSelected
+                ? color
+                : AppTheme.borderOf(context).withAlpha(60),
             width: isSelected ? 2 : 1,
           ),
-          gradient: isSelected ? LinearGradient(
-            colors: [color.withAlpha(5), color.withAlpha(10)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ) : null,
+          gradient: isSelected
+              ? LinearGradient(
+                  colors: [color.withAlpha(5), color.withAlpha(10)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : null,
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: isSelected ? color.withAlpha(20) : AppTheme.borderOf(context).withAlpha(40),
+                color: isSelected
+                    ? color.withAlpha(20)
+                    : AppTheme.borderOf(context).withAlpha(40),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: isSelected ? color : AppTheme.textSecondaryOf(context), size: 22),
+              child: Icon(
+                icon,
+                color: isSelected ? color : AppTheme.textSecondaryOf(context),
+                size: 22,
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: isSelected ? color : AppTheme.textPrimaryOf(context))),
-                  Text(desc, style: TextStyle(fontSize: 12, color: AppTheme.textSecondaryOf(context))),
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                      color: isSelected
+                          ? color
+                          : AppTheme.textPrimaryOf(context),
+                    ),
+                  ),
+                  Text(
+                    desc,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.textSecondaryOf(context),
+                    ),
+                  ),
                 ],
               ),
             ),
-            if (isSelected) Icon(LucideIcons.checkCircle2, color: color, size: 20),
+            if (isSelected)
+              Icon(LucideIcons.checkCircle2, color: color, size: 20),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildAccessCard(String val, String title, String desc, IconData icon, Color color) {
+  Widget _buildAccessCard(
+    String val,
+    String title,
+    String desc,
+    IconData icon,
+    Color color,
+  ) {
     final isSelected = _formData['mobileAccess'] == val;
     return GestureDetector(
       onTap: () => setState(() => _formData['mobileAccess'] = val),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? color.withAlpha(15) : AppTheme.cardOf(context).withAlpha(100),
+          color: isSelected
+              ? color.withAlpha(15)
+              : AppTheme.cardOf(context).withAlpha(100),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? color : AppTheme.borderOf(context).withAlpha(60),
+            color: isSelected
+                ? color
+                : AppTheme.borderOf(context).withAlpha(60),
             width: isSelected ? 2 : 1,
           ),
         ),
         child: Row(
           children: [
-            Icon(icon, color: isSelected ? color : AppTheme.textSecondaryOf(context), size: 24),
+            Icon(
+              icon,
+              color: isSelected ? color : AppTheme.textSecondaryOf(context),
+              size: 24,
+            ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: TextStyle(fontWeight: FontWeight.w700, color: isSelected ? color : AppTheme.textPrimaryOf(context))),
-                  Text(desc, style: TextStyle(fontSize: 12, color: AppTheme.textSecondaryOf(context))),
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: isSelected
+                          ? color
+                          : AppTheme.textPrimaryOf(context),
+                    ),
+                  ),
+                  Text(
+                    desc,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.textSecondaryOf(context),
+                    ),
+                  ),
                 ],
               ),
             ),
-            if (isSelected) Icon(LucideIcons.checkCircle2, color: color, size: 20),
+            if (isSelected)
+              Icon(LucideIcons.checkCircle2, color: color, size: 20),
           ],
         ),
       ),
@@ -726,18 +941,24 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
   Widget _buildDocUpload(Map<String, dynamic> doc) {
     final isUploaded = _uploadedDocs[doc['id']] ?? false;
     final color = doc['color'] as Color;
-    
+
     return GestureDetector(
       onTap: () => setState(() => _uploadedDocs[doc['id']] = !isUploaded),
       child: Container(
         width: (MediaQuery.of(context).size.width - 52) / 2,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isUploaded ? color.withAlpha(15) : AppTheme.cardOf(context).withAlpha(100),
+          color: isUploaded
+              ? color.withAlpha(15)
+              : AppTheme.cardOf(context).withAlpha(100),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isUploaded ? color : AppTheme.borderOf(context).withAlpha(60),
-            style: isUploaded ? BorderStyle.solid : BorderStyle.none, // Mimic dashed if not uploaded
+            color: isUploaded
+                ? color
+                : AppTheme.borderOf(context).withAlpha(60),
+            style: isUploaded
+                ? BorderStyle.solid
+                : BorderStyle.none, // Mimic dashed if not uploaded
           ),
         ),
         child: Column(
@@ -754,7 +975,8 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
                   ),
                   child: Icon(LucideIcons.fileText, size: 16, color: color),
                 ),
-                if (isUploaded) Icon(LucideIcons.checkCircle2, color: color, size: 16),
+                if (isUploaded)
+                  Icon(LucideIcons.checkCircle2, color: color, size: 16),
               ],
             ),
             const SizedBox(height: 12),
@@ -765,7 +987,10 @@ class _AddChannelPartnerBottomSheetState extends State<AddChannelPartnerBottomSh
             const SizedBox(height: 4),
             Text(
               isUploaded ? 'File Ready' : 'Tap to upload',
-              style: TextStyle(fontSize: 10, color: isUploaded ? color : AppTheme.textSecondaryOf(context)),
+              style: TextStyle(
+                fontSize: 10,
+                color: isUploaded ? color : AppTheme.textSecondaryOf(context),
+              ),
             ),
           ],
         ),

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../theme/app_theme.dart';
+import '../../dropdown/custom_single_select_dropdown.dart';
 
 class AddChannelPartnerSheet extends StatefulWidget {
   const AddChannelPartnerSheet({super.key});
@@ -255,7 +256,7 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
         Icon(icon, size: 13, color: color),
         const SizedBox(width: 6),
         Text(
-          label.toUpperCase(),
+          label,
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -304,6 +305,9 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
           inputFormatters: inputFormatters,
           maxLength: maxLength,
           maxLines: maxLines,
+          style: const TextStyle(
+            fontSize: 12.0, // <-- Set your desired input text size
+          ),
           decoration: InputDecoration(
             hintText: hint,
             counterText: '',
@@ -579,6 +583,9 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
                     controller: _controllers['mobile'],
                     keyboardType: TextInputType.number,
                     maxLength: 10,
+                    style: const TextStyle(
+                      fontSize: 12.0, // <-- Set your desired input text size
+                    ),
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     decoration: InputDecoration(
                       counterText: '',
@@ -750,11 +757,7 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
                 iconColor: AppTheme.blue500,
                 label: 'Country',
                 field: 'country',
-                items: const [
-                  DropdownMenuItem(value: 'india', child: Text('India')),
-                  DropdownMenuItem(value: 'usa', child: Text('USA')),
-                  DropdownMenuItem(value: 'uk', child: Text('UK')),
-                ],
+                items: const {'india': 'India', 'usa': 'USA', 'uk': 'UK'},
               ),
             ),
           ],
@@ -768,21 +771,12 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
                 iconColor: AppTheme.orange500,
                 label: 'State',
                 field: 'state',
-                items: const [
-                  DropdownMenuItem(
-                    value: 'maharashtra',
-                    child: Text('Maharashtra'),
-                  ),
-                  DropdownMenuItem(
-                    value: 'karnataka',
-                    child: Text('Karnataka'),
-                  ),
-                  DropdownMenuItem(value: 'delhi', child: Text('Delhi')),
-                  DropdownMenuItem(
-                    value: 'tamil-nadu',
-                    child: Text('Tamil Nadu'),
-                  ),
-                ],
+                items: const {
+                  'maharashtra': 'Maharashtra',
+                  'karnataka': 'Karnataka',
+                  'delhi': 'Delhi',
+                  'tamil-nadu': 'Tamil Nadu',
+                },
               ),
             ),
             const SizedBox(width: 10),
@@ -815,41 +809,33 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
     required Color iconColor,
     required String label,
     required String field,
-    required List<DropdownMenuItem<String>> items,
+    required Map<String, String> items,
   }) {
+    final rawValue = _formData[field] as String;
+    final selectedValue = items[rawValue];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildFieldLabel(icon: icon, label: label, color: iconColor),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          initialValue: (_formData[field] as String).isEmpty
-              ? null
-              : _formData[field] as String,
-          isExpanded: true,
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: AppTheme.cardOf(context).withAlpha(140),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 10,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide(
-                color: AppTheme.borderOf(context).withAlpha(120),
-              ),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide(
-                color: AppTheme.borderOf(context).withAlpha(120),
-              ),
-            ),
-          ),
-          hint: const Text('Select'),
-          items: items,
-          onChanged: (v) => _setFieldAndRefresh(field, v ?? ''),
+        CustomSingleSelectDropdown(
+          items: items.values.toList(),
+          selectedValue: selectedValue,
+          isGreen: true,
+          onChanged: (v) {
+            if (v != null) {
+              final selectedKey = items.entries
+                  .firstWhere(
+                    (entry) => entry.value == v,
+                    orElse: () => const MapEntry('', ''),
+                  )
+                  .key;
+              if (selectedKey.isNotEmpty) {
+                _setFieldAndRefresh(field, selectedKey);
+              }
+            }
+          },
         ),
       ],
     );
@@ -935,14 +921,11 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
           iconColor: AppTheme.blue500,
           label: 'Project',
           field: 'project',
-          items: const [
-            DropdownMenuItem(
-              value: 'sunrise',
-              child: Text('Sunrise Apartments'),
-            ),
-            DropdownMenuItem(value: 'ocean', child: Text('Ocean View')),
-            DropdownMenuItem(value: 'royal', child: Text('Royal Residency')),
-          ],
+          items: const {
+            'sunrise': 'Sunrise Apartments',
+            'ocean': 'Ocean View',
+            'royal': 'Royal Residency',
+          },
         ),
         const SizedBox(height: 12),
         _dropdownField(
@@ -950,11 +933,11 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
           iconColor: AppTheme.emerald500,
           label: 'Brokerage Plan',
           field: 'brokeragePlan',
-          items: const [
-            DropdownMenuItem(value: 'standard', child: Text('Standard - 2%')),
-            DropdownMenuItem(value: 'premium', child: Text('Premium - 3%')),
-            DropdownMenuItem(value: 'elite', child: Text('Elite - 4%')),
-          ],
+          items: const {
+            'standard': 'Standard - 2%',
+            'premium': 'Premium - 3%',
+            'elite': 'Elite - 4%',
+          },
         ),
         const SizedBox(height: 12),
         _buildInputField(
@@ -1139,7 +1122,7 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
             crossAxisCount: 2,
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
-            childAspectRatio: 2.2,
+            childAspectRatio: 1.3,
           ),
           itemBuilder: (context, index) {
             final doc = _documentTypes[index];
@@ -1198,7 +1181,9 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: !uploaded ?AppTheme.textPrimaryOf(context) :AppTheme.emerald500 ,
+                        color: !uploaded
+                            ? AppTheme.textPrimaryOf(context)
+                            : AppTheme.emerald500,
                       ),
                     ),
                     Text(
@@ -1470,18 +1455,12 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
           iconColor: AppTheme.rose500,
           label: 'Select Role',
           field: 'role',
-          items: const [
-            DropdownMenuItem(
-              value: 'sales-manager',
-              child: Text('Sales Manager'),
-            ),
-            DropdownMenuItem(
-              value: 'relationship-manager',
-              child: Text('Relationship Manager'),
-            ),
-            DropdownMenuItem(value: 'team-lead', child: Text('Team Lead')),
-            DropdownMenuItem(value: 'executive', child: Text('Executive')),
-          ],
+          items: const {
+            'sales-manager': 'Sales Manager',
+            'relationship-manager': 'Relationship Manager',
+            'team-lead': 'Team Lead',
+            'executive': 'Executive',
+          },
         ),
         if (role.isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -1727,30 +1706,76 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
     }
   }
 
-  Widget _buildFooter() {
+  Widget _buildFooter(BuildContext context, double bottomPadding, bool isDark) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+      padding: EdgeInsets.only(
+        left: 12,
+        right: 12,
+        top: 10,
+        bottom: bottomPadding > 0 ? bottomPadding + 8 : 14,
+      ),
       decoration: BoxDecoration(
-        color: AppTheme.cardOf(context),
+        color: isDark
+            ? AppTheme.darkSurface.withAlpha(230)
+            : AppTheme.cardOf(context).withAlpha(248),
         border: Border(
-          top: BorderSide(color: AppTheme.borderOf(context).withAlpha(90)),
+          top: BorderSide(
+            color: AppTheme.borderOf(context).withAlpha(isDark ? 200 : 230),
+          ),
         ),
       ),
       child: Row(
         children: [
           SizedBox(
             height: 46,
-            child: OutlinedButton.icon(
+            child: OutlinedButton(
               onPressed: _currentStep == 1 ? null : _prevStep,
-              icon: const Icon(LucideIcons.chevronLeft, size: 16),
-              label: const Text('Back'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppTheme.textPrimaryOf(context),
+                side: BorderSide(
+                  color: AppTheme.borderOf(context).withAlpha(100),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    LucideIcons.chevronLeft,
+                    size: 16,
+                    color: AppTheme.textPrimaryOf(context),
+                  ),
+                  SizedBox(width: 6),
+                  Text(
+                    'Back',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                      color: AppTheme.textPrimaryOf(context),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: SizedBox(
+            child: Container(
               height: 46,
-              child: ElevatedButton.icon(
+              decoration: BoxDecoration(
+                gradient: _currentStep < _totalSteps
+                    ? const LinearGradient(
+                        colors: [AppTheme.blue500, AppTheme.indigo600],
+                      )
+                    : const LinearGradient(
+                        colors: [AppTheme.emerald500, AppTheme.teal600],
+                      ),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: ElevatedButton(
                 onPressed: _currentStep < _totalSteps
                     ? _nextStep
                     : () {
@@ -1760,22 +1785,31 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
                         _handleClose();
                       },
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
                   foregroundColor: Colors.white,
-                  backgroundColor: _currentStep < _totalSteps
-                      ? AppTheme.blue500
-                      : AppTheme.emerald500,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                icon: Icon(
-                  _currentStep < _totalSteps
-                      ? LucideIcons.chevronRight
-                      : LucideIcons.check,
-                  size: 16,
-                ),
-                label: Text(
-                  _currentStep < _totalSteps ? 'Continue' : 'Save Partner',
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      _currentStep < _totalSteps ? 'Continue' : 'Save Partner',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(
+                      _currentStep < _totalSteps
+                          ? LucideIcons.chevronRight
+                          : LucideIcons.check,
+                      size: 16,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1787,6 +1821,8 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final isDark = AppTheme.isDark(context);
     return Container(
       height: MediaQuery.of(context).size.height * 0.95,
       decoration: BoxDecoration(
@@ -1812,7 +1848,7 @@ class _AddChannelPartnerSheetState extends State<AddChannelPartnerSheet> {
               child: _buildCurrentStep(),
             ),
           ),
-          _buildFooter(),
+          _buildFooter(context, bottomPadding, isDark),
         ],
       ),
     );

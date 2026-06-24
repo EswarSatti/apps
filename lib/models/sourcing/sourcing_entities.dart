@@ -241,3 +241,221 @@ class OnboardingRequestModel {
     this.branch = '',
   });
 }
+
+class SourcingLeadDuplicate {
+  final String id;
+  final String name;
+  final String contact;
+  final String matchedBy;
+  final String stage;
+
+  const SourcingLeadDuplicate({
+    required this.id,
+    required this.name,
+    required this.contact,
+    required this.matchedBy,
+    required this.stage,
+  });
+}
+
+class SourcingLeadActivity {
+  final String type;
+  final String title;
+  final String desc;
+  final String by;
+  final String date;
+  final String time;
+  final String color;
+  final String? due;
+
+  const SourcingLeadActivity({
+    required this.type,
+    required this.title,
+    required this.desc,
+    required this.by,
+    required this.date,
+    required this.time,
+    required this.color,
+    this.due,
+  });
+}
+
+class SourcingLeadTask {
+  final String id;
+  final String type;
+  final String title;
+  final String desc;
+  final String status;
+  final String dueDate;
+  final String dueTime;
+  final String reminderDate;
+  final String reminderTime;
+  final String assignee;
+  final String category;
+
+  const SourcingLeadTask({
+    required this.id,
+    required this.type,
+    required this.title,
+    required this.desc,
+    required this.status,
+    required this.dueDate,
+    required this.dueTime,
+    required this.reminderDate,
+    required this.reminderTime,
+    required this.assignee,
+    required this.category,
+  });
+}
+
+class SourcingLeadNote {
+  final String id;
+  final String title;
+  final String text;
+  final String by;
+  final String date;
+  final String time;
+  final String priority;
+
+  const SourcingLeadNote({
+    required this.id,
+    required this.title,
+    required this.text,
+    required this.by,
+    required this.date,
+    required this.time,
+    required this.priority,
+  });
+}
+
+class SourcingLeadDoc {
+  final String id;
+  final String name;
+  final String type;
+  final String category;
+  final String description;
+  final String size;
+  final String uploadedBy;
+  final String date;
+
+  const SourcingLeadDoc({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.category,
+    required this.description,
+    required this.size,
+    required this.uploadedBy,
+    required this.date,
+  });
+}
+
+class SourcingLeadModel {
+  final String id;
+  final String firstName;
+  final String middleName;
+  final String lastName;
+  final String phone;
+  final String altPhone;
+  final String email;
+  final String altEmail;
+  final String stage;
+  final String status;
+  final String leadStatus;
+  final String maritalStatus;
+  final String dob;
+  final String nationality;
+  final String gender;
+  final String project;
+  final String source;
+  final String subSource;
+  final String budget;
+  final String projectType;
+  final String reasonForBuying;
+  final String unitType;
+  final String unitArea;
+  final String preferredLocation;
+  final String purchaseTimeframe;
+  final String expectedPossession;
+  final String residentialAddress;
+  final String permanentAddress;
+  final String pinCode;
+  final String country;
+  final String state;
+  final String city;
+  final String profession;
+  final String industry;
+  final String income;
+  final String organization;
+  final String designation;
+  final String companyWebsite;
+  final String companyAddress;
+  final String panNumber;
+  final String aadhaarNumber;
+  final String leadOwner;
+  final String createdBy;
+  final String createdOn;
+  final String modifiedBy;
+  final String modifiedOn;
+  final String lastActivity;
+  final List<SourcingLeadDuplicate> duplicates;
+  final List<SourcingLeadActivity> activities;
+  final List<SourcingLeadTask> tasks;
+  final List<SourcingLeadNote> notes;
+  final List<SourcingLeadDoc> documents;
+
+  const SourcingLeadModel({
+    required this.id,
+    required this.firstName,
+    this.middleName = '',
+    required this.lastName,
+    required this.phone,
+    this.altPhone = '',
+    required this.email,
+    this.altEmail = '',
+    required this.stage,
+    required this.status,
+    required this.leadStatus,
+    this.maritalStatus = '',
+    this.dob = '',
+    this.nationality = '',
+    this.gender = '',
+    required this.project,
+    required this.source,
+    required this.subSource,
+    this.budget = '',
+    this.projectType = '',
+    this.reasonForBuying = '',
+    this.unitType = '',
+    this.unitArea = '',
+    this.preferredLocation = '',
+    this.purchaseTimeframe = '',
+    this.expectedPossession = '',
+    this.residentialAddress = '',
+    this.permanentAddress = '',
+    this.pinCode = '',
+    this.country = 'India',
+    this.state = '',
+    this.city = '',
+    this.profession = '',
+    this.industry = '',
+    this.income = '',
+    this.organization = '',
+    this.designation = '',
+    this.companyWebsite = '',
+    this.companyAddress = '',
+    this.panNumber = '',
+    this.aadhaarNumber = '',
+    required this.leadOwner,
+    required this.createdBy,
+    required this.createdOn,
+    required this.modifiedBy,
+    required this.modifiedOn,
+    required this.lastActivity,
+    this.duplicates = const [],
+    this.activities = const [],
+    this.tasks = const [],
+    this.notes = const [],
+    this.documents = const [],
+  });
+}

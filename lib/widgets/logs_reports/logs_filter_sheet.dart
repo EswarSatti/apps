@@ -51,6 +51,7 @@ class _LogsFilterSheetState extends State<LogsFilterSheet> {
   @override
   Widget build(BuildContext context) {
     final isDark = AppTheme.isDark(context);
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
 
     return FractionallySizedBox(
       heightFactor: 0.85,
@@ -60,7 +61,12 @@ class _LogsFilterSheetState extends State<LogsFilterSheet> {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           border: Border.all(color: AppTheme.borderOf(context)),
         ),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          12,
+          16,
+          bottomPadding > 0 ? bottomPadding + 8 : 16,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

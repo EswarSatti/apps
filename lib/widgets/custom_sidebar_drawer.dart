@@ -1,7 +1,9 @@
+import 'package:acro_builder/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../constants/custom_sidebar_constants.dart';
+import '../utils/common_ui.dart';
 
 class CustomSidebarDrawer extends StatelessWidget {
   final String activeSection;
@@ -25,14 +27,8 @@ class CustomSidebarDrawer extends StatelessWidget {
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
 
     return Drawer(
-     // width: MediaQuery.of(context).size.width * 0.82,
       backgroundColor: surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topRight: Radius.circular(24),
-          bottomRight: Radius.circular(24),
-        ),
-      ),
+      shape: const RoundedRectangleBorder(),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,42 +37,11 @@ class CustomSidebarDrawer extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
                 children: [
-                  Stack(
-                    children: [
-                      Container(
-                        width: 48,
-                        height: 48,
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [Color(0xFF8B5CF6), Color(0xFF4F46E5)],
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          LucideIcons.layoutGrid,
-                          color: Colors.white,
-                          size: 22,
-                        ),
-                      ),
-                      Positioned(
-                        right: 0,
-                        bottom: 0,
-                        child: Container(
-                          width: 16,
-                          height: 16,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF10B981),
-                            shape: BoxShape.circle,
-                            border: Border.all(color: surface, width: 2),
-                          ),
-                          child: const Icon(
-                            LucideIcons.check,
-                            color: Colors.white,
-                            size: 8,
-                          ),
-                        ),
-                      ),
-                    ],
+                  Image.asset(
+                    'assets/acrobuild-logo.png',
+                    width: 40,
+                    height: 40,
+                    fit: BoxFit.contain,
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -86,7 +51,11 @@ class CustomSidebarDrawer extends StatelessWidget {
                         Text(
                           CustomSidebarConstants.headerTitle,
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize: CommonUI.getFontSize(
+                              context,
+                              min: 15,
+                              max: 18,
+                            ),
                             fontWeight: FontWeight.w700,
                             color: onSurface,
                           ),
@@ -94,7 +63,11 @@ class CustomSidebarDrawer extends StatelessWidget {
                         Text(
                           CustomSidebarConstants.headerSubtitle,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: CommonUI.getFontSize(
+                              context,
+                              min: 11,
+                              max: 13,
+                            ),
                             fontWeight: FontWeight.w500,
                             color: onSurfaceVariant,
                           ),
@@ -114,15 +87,20 @@ class CustomSidebarDrawer extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            Divider(
+              thickness: 1,
+              height: 1,
+              color: AppTheme.borderOfBorder(context).withAlpha(50),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
               child: Text(
                 CustomSidebarConstants.modulesLabel,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: CommonUI.getFontSize(context, min: 9, max: 12),
                   fontWeight: FontWeight.w600,
                   letterSpacing: 1.2,
-                  color: Color(0xFF94A3B8),
+                  color: const Color(0xFF94A3B8),
                 ),
               ),
             ),
@@ -176,22 +154,29 @@ class CustomSidebarDrawer extends StatelessWidget {
                           ? CustomSidebarConstants.darkModeLabel
                           : CustomSidebarConstants.lightModeLabel,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: CommonUI.getFontSize(
+                          context,
+                          min: 11,
+                          max: 13,
+                        ),
                         fontWeight: FontWeight.w600,
                         color: onSurface,
                       ),
                     ),
                   ),
-                  Switch.adaptive(
-                    value: isDarkMode,
-                    activeThumbColor: const Color(0xFF8B5CF6),
-                    activeTrackColor: const Color(0xFFDDD6FE),
-                    onChanged: onThemeChanged,
+                  Transform.scale(
+                    scale: 0.7,
+                    child: Switch.adaptive(
+                      value: isDarkMode,
+                      activeThumbColor: const Color(0xFF8B5CF6),
+                      activeTrackColor: const Color(0xFFDDD6FE),
+                      onChanged: onThemeChanged,
+                    ),
                   ),
                 ],
               ),
             ),
-           
+
             Container(
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.all(12),
@@ -217,26 +202,36 @@ class CustomSidebarDrawer extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Pro Features',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                          fontSize: CommonUI.getFontSize(
+                            context,
+                            min: 10,
+                            max: 12,
+                          ),
                         ),
                       ),
                       Text(
                         'Unlock analytics',
-                        style: TextStyle(color: Colors.grey, fontSize: 10),
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: CommonUI.getFontSize(
+                            context,
+                            min: 8,
+                            max: 10,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
             ),
-         
           ],
         ),
       ),
@@ -285,7 +280,11 @@ class CustomSidebarDrawer extends StatelessWidget {
                     Text(
                       module.title,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: CommonUI.getFontSize(
+                          context,
+                          min: 12,
+                          max: 14,
+                        ),
                         fontWeight: FontWeight.w700,
                         color: isActive
                             ? Colors.white
@@ -295,7 +294,11 @@ class CustomSidebarDrawer extends StatelessWidget {
                     Text(
                       module.subtitle,
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: CommonUI.getFontSize(
+                          context,
+                          min: 8,
+                          max: 10,
+                        ),
                         color: isActive
                             ? Colors.white70
                             : Theme.of(context).colorScheme.onSurfaceVariant,

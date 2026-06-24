@@ -23,7 +23,7 @@ class SourcingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(10, 10, 5, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -31,8 +31,8 @@ class SourcingHeader extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  width: 42,
-                  height: 42,
+                  width: 34,
+                  height: 34,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
@@ -41,7 +41,8 @@ class SourcingHeader extends StatelessWidget {
                           iconGradient ??
                           [iconColor ?? AppTheme.emerald500, AppTheme.teal600],
                     ),
-                    shape: BoxShape.circle,
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
                         color: (iconColor ?? AppTheme.emerald500).withAlpha(40),
@@ -52,7 +53,7 @@ class SourcingHeader extends StatelessWidget {
                   ),
                   child: Icon(
                     icon ?? Icons.circle,
-                    size: 20,
+                    size: 17,
                     color: Colors.white,
                   ),
                 ),
@@ -65,7 +66,7 @@ class SourcingHeader extends StatelessWidget {
                       Text(
                         title,
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 18,
                           fontWeight: FontWeight.w900,
                           color: AppTheme.textPrimaryOf(context),
                           letterSpacing: -0.5,
@@ -75,9 +76,11 @@ class SourcingHeader extends StatelessWidget {
                       Text(
                         subtitle,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: AppTheme.textSecondaryOf(context).withAlpha(180),
+                          color: AppTheme.textSecondaryOf(
+                            context,
+                          ).withAlpha(180),
                         ),
                       ),
                     ],
@@ -124,7 +127,9 @@ class SourcingFilterChip extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : (isSelected ? color : color.withAlpha(20)),
+            color: isDark
+                ? const Color(0xFF1E293B)
+                : (isSelected ? color : color.withAlpha(20)),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isSelected ? color : color.withAlpha(50),
@@ -376,16 +381,16 @@ class SourcingCircleIconButton extends StatelessWidget {
                 : iconColor?.withAlpha(15) ?? const Color(0xFFF1F5F9),
             shape: BoxShape.circle,
             border: Border.all(
-              color: highlighted 
-                  ? AppTheme.blue500 
+              color: highlighted
+                  ? AppTheme.blue500
                   : iconColor?.withAlpha(40) ?? const Color(0xFFCBD5E1),
             ),
           ),
           child: Icon(
             icon,
             size: iconSize ?? size * 0.42,
-            color: highlighted 
-                ? AppTheme.blue500 
+            color: highlighted
+                ? AppTheme.blue500
                 : iconColor ?? const Color(0xFF475569),
           ),
         ),
@@ -460,4 +465,3 @@ class SourcingSectionCard extends StatelessWidget {
     );
   }
 }
-
