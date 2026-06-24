@@ -165,17 +165,30 @@ class _SwipeVisitCardState extends State<SwipeVisitCard>
         icon: LucideIcons.phone,
         label: "Call",
       ),
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
         margin: const EdgeInsets.only(bottom: 16),
         decoration: BoxDecoration(
-          color: AppTheme.cardOf(context), // white/80
+          color: _isExpanded
+              ? (AppTheme.isDark(context)
+                    ? const Color(0xFF1E293B)
+                    : const Color(0xFFF8FAFC))
+              : AppTheme.cardOf(context),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0x99E2E8F0)), // slate-200/60
-          boxShadow: const [
+          border: Border.all(
+            color: _isExpanded
+                ? (AppTheme.isDark(context)
+                      ? const Color(0xFF334155)
+                      : const Color(0xFFCBD5E1))
+                : const Color(0x99E2E8F0),
+          ),
+          boxShadow: [
             BoxShadow(
-              color: Color(0x0a000000),
-              blurRadius: 2,
-              offset: Offset(0, 1),
+              color: _isExpanded
+                  ? const Color(0x14000000)
+                  : const Color(0x0a000000),
+              blurRadius: _isExpanded ? 6 : 2,
+              offset: _isExpanded ? const Offset(0, 3) : const Offset(0, 1),
             ),
           ],
         ),
@@ -280,10 +293,10 @@ class _SwipeVisitCardState extends State<SwipeVisitCard>
       children: [
         Row(
           children: [
-            Expanded(
+            Flexible(
               child: Text(
                 widget.log["name"],
-                style:  TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: AppTheme.textPrimaryOf(context), // slate-900
                   fontSize: 14,
@@ -345,7 +358,7 @@ class _SwipeVisitCardState extends State<SwipeVisitCard>
                 const SizedBox(width: 4),
                 Text(
                   widget.log["leadOwner"] ?? 'Suresh Mehta',
-                  style:  TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textPrimaryOf(context), // slate-900
@@ -363,42 +376,71 @@ class _SwipeVisitCardState extends State<SwipeVisitCard>
 
   Widget _buildExpandedContent() {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(color: Color(0xFFF1F5F9)), // slate-100
+          top: BorderSide(
+            color: AppTheme.borderOfBorder(context).withAlpha(60),
+          ), // slate-100
         ),
       ),
       padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12, top: 4),
-      child: GridView.count(
-        crossAxisCount: 2,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 3,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildDetailItem("VISIT DATE", widget.log["visitDate"]),
-          _buildDetailItem(
-            "CHECK IN/OUT",
-            "${widget.log["checkIn"]} - ${widget.log["checkOut"]}",
-          ),
-          _buildDetailItem("PURPOSE", widget.log["purpose"]),
-          _buildDetailItem("PROJECT", widget.log["project"]),
-          _buildDetailItem("ASSIGN TO", widget.log["executive"]),
-          Column(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "OUTCOME",
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Color(0xFF94A3B8), // slate-400
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.5,
+              Expanded(
+                child: _buildDetailItem("Visit Date", widget.log["visitDate"]),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _buildDetailItem(
+                  "Check In/Out",
+                  "${widget.log["checkIn"]} - ${widget.log["checkOut"]}",
                 ),
               ),
-              const SizedBox(height: 2),
-              _getOutcomeBadge(widget.log["outcome"]),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _buildDetailItem("Purpose", widget.log["purpose"]),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _buildDetailItem("Project", widget.log["project"]),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _buildDetailItem("Assign To", widget.log["executive"]),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Outcome",
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: AppTheme.textSecondaryOf(context), // slate-400
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    _getOutcomeBadge(widget.log["outcome"]),
+                  ],
+                ),
+              ),
             ],
           ),
         ],
@@ -412,9 +454,9 @@ class _SwipeVisitCardState extends State<SwipeVisitCard>
       children: [
         Text(
           label,
-          style:  TextStyle(
+          style: TextStyle(
             fontSize: 10,
-            color: AppTheme.textPrimaryOf(context), // slate-400
+            color: AppTheme.textSecondaryOf(context), // slate-400
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
           ),
@@ -422,10 +464,10 @@ class _SwipeVisitCardState extends State<SwipeVisitCard>
         const SizedBox(height: 2),
         Text(
           value,
-          style:  TextStyle(
+          style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            color: AppTheme.textSecondaryOf(context), // slate-700
+            color: AppTheme.textPrimaryOf(context), // slate-700
           ),
         ),
       ],

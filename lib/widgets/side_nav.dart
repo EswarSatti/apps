@@ -1,5 +1,7 @@
+import 'package:acro_builder/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../utils/common_ui.dart';
 
 class SideNav extends StatelessWidget {
   final String activeSection;
@@ -23,42 +25,45 @@ class SideNav extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               child: Row(
                 children: [
-                  Container(
+                  Image.asset(
+                    'assets/acrobuild-logo.png',
                     width: 40,
                     height: 40,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF8B5CF6), Color(0xFF6D28D9)],
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      LucideIcons.layoutGrid,
-                      color: Colors.white,
-                      size: 20,
-                    ),
+                    fit: BoxFit.contain,
                   ),
+
                   const SizedBox(width: 12),
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'SiteVisit CRM',
+                        'Acrobuild',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 16,
+                          fontSize: CommonUI.getFontSize(
+                            context,
+                            min: 13,
+                            max: 16,
+                          ),
                         ),
                       ),
                       Text(
                         'Real Estate Suite',
-                        style: TextStyle(color: Colors.grey, fontSize: 12),
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: CommonUI.getFontSize(
+                            context,
+                            min: 9,
+                            max: 12,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
             ),
-            const Divider(color: Colors.white10),
+            Divider(thickness: 1, height: 1, color: Colors.red),
 
             // Menu Items
             Padding(
@@ -72,7 +77,7 @@ class SideNav extends StatelessWidget {
                   'MODULES',
                   style: TextStyle(
                     color: Colors.grey,
-                    fontSize: 10,
+                    fontSize: CommonUI.getFontSize(context, min: 8, max: 10),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.2,
                   ),
@@ -81,6 +86,7 @@ class SideNav extends StatelessWidget {
             ),
 
             _buildMenuItem(
+              context: context,
               id: '360',
               label: '360',
               icon: LucideIcons.orbit,
@@ -92,6 +98,7 @@ class SideNav extends StatelessWidget {
               iconColor: const Color(0xFF06B6D4),
             ),
             _buildMenuItem(
+              context: context,
               id: 'sourcing',
               label: 'Sourcing',
               icon: LucideIcons.target,
@@ -103,6 +110,7 @@ class SideNav extends StatelessWidget {
               iconColor: const Color(0xFF8B5CF6),
             ),
             _buildMenuItem(
+              context: context,
               id: 'frontdesk',
               label: 'Front Desk',
               icon: LucideIcons.building2,
@@ -140,20 +148,32 @@ class SideNav extends StatelessWidget {
                       size: 16,
                     ),
                   ),
+
                   const SizedBox(width: 12),
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Pro Features',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                          fontSize: CommonUI.getFontSize(
+                            context,
+                            min: 9,
+                            max: 11,
+                          ),
                         ),
                       ),
                       Text(
                         'Unlock analytics',
-                        style: TextStyle(color: Colors.grey, fontSize: 10),
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: CommonUI.getFontSize(
+                            context,
+                            min: 8,
+                            max: 10,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -167,6 +187,7 @@ class SideNav extends StatelessWidget {
   }
 
   Widget _buildMenuItem({
+    required BuildContext context,
     required String id,
     required String label,
     required IconData icon,
@@ -197,7 +218,7 @@ class SideNav extends StatelessWidget {
               child: Icon(
                 icon,
                 color: isActive ? Colors.white : iconColor,
-                size: 18,
+                size: CommonUI.getFontSize(context, min: 15, max: 18),
               ),
             ),
             const SizedBox(width: 12),
@@ -208,16 +229,16 @@ class SideNav extends StatelessWidget {
                   Text(
                     label,
                     style: TextStyle(
-                      color: isActive ? Colors.white : Colors.white,
+                      color: Colors.white,
                       fontWeight: FontWeight.bold,
-                      fontSize: 14,
+                      fontSize: CommonUI.getFontSize(context, min: 11, max: 13),
                     ),
                   ),
                   Text(
                     description,
                     style: TextStyle(
                       color: isActive ? Colors.white70 : Colors.grey,
-                      fontSize: 10,
+                      fontSize: CommonUI.getFontSize(context, min: 8, max: 10),
                     ),
                   ),
                 ],

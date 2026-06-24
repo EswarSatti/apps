@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 class CustomSidebarConstants {
-  static const String headerTitle = 'SiteVisit CRM';
+  static const String headerTitle = 'Acrobuild';
   static const String headerSubtitle = 'Real Estate Suite';
-  static const String modulesLabel = 'MODULES';
+  static const String modulesLabel = 'Modules';
   static const String darkModeLabel = 'Dark Mode';
   static const String lightModeLabel = 'Light Mode';
 }

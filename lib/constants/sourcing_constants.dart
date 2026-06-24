@@ -38,6 +38,12 @@ class SourcingUIConstants {
       activeColor: AppTheme.sourcingPartners,
     ),
     SourcingNavItemConfig(
+      id: 'lead',
+      label: 'Leads',
+      icon: LucideIcons.userSquare,
+      activeColor: AppTheme.sourcingLeads,
+    ),
+    SourcingNavItemConfig(
       id: 'onboarding',
       label: 'Onboard',
       icon: LucideIcons.clipboardList,

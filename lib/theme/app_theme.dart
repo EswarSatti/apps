@@ -8,6 +8,9 @@ class AppTheme {
   static const Color background = Color(0xFFF8FAFC); // Slate 50
   static const Color card = Colors.white;
   static const Color border = Color(0xFFE2E8F0); // Slate 200
+  static const Color bgOfExpand = Color(0xFFDCDEE3);
+  static const Color textFieldBg = Color(0xFFF7F9FB);
+  static const Color gray = Color(0xFF94A3B8);
 
   // Text colors
   static const Color textPrimary = Color(0xFF0F172A); // Slate 900
@@ -35,6 +38,7 @@ class AppTheme {
   // Amber -> Orange
   static const Color amber400 = Color(0xFFFBBF24);
   static const Color amber500 = Color(0xFFF59E0B);
+  static const Color orange400 = Color(0xFFE15417);
   static const Color orange500 = Color(0xFFF97316);
   static const Color orange600 = Color(0xFFEA580C);
   static const List<Color> amberToOrange = [amber500, orange600];
@@ -57,6 +61,7 @@ class AppTheme {
   static const Color sourcingOnboard = Color(0xFFF59E0B); // amber-500
   static const Color sourcingMeetings = Color(0xFFEC4899); // pink-500
   static const Color sourcingTracker = Color(0xFF14B8A6); // teal-500
+  static const Color sourcingLeads = Color(0xFFFE3856);
 
   static const List<Color> sourcingDashboardGradient = [
     sourcingDashboard,
@@ -76,6 +81,10 @@ class AppTheme {
     pink600,
   ];
   static const List<Color> sourcingTrackerGradient = [sourcingTracker, teal600];
+  static const List<Color> sourcingLeadsGradient = [
+    sourcingLeads,
+    Color(0xFFE11D48),
+  ];
 
   static const List<Color> salesPerformanceShades = [
     Color(0xFF48C3CF),
@@ -108,6 +117,13 @@ class AppTheme {
   static const Color partnerTypeAssociates = Color(0xFF7C3AED);
   static const Color partnerTypeAssociatesBg = Color(0xFFF5F3FF);
   static const Color partnerTypeAssociatesBorder = Color(0xFFC4B5FD);
+
+  // Assign Project button colors
+  static const Color assignProjectBg = Color(0xFFC084FC); // Color(0xFFF5F3FF);
+  static const Color assignProjectBorder = Color(0xFFC084FC);
+  static const Color assignProjectText = Color(0xFF7C3AED);
+
+  static const Color redWithAlpha102 = Color(0xFF991B1B);
 
   static Color partnerStatusColor(PartnerStatus status) {
     return switch (status) {
@@ -169,18 +185,29 @@ class AppTheme {
 
   static Color cardOf(BuildContext context) =>
       isDark(context) ? darkSurface : card;
- static Color minicardOf(BuildContext context) =>
-    isDark(context)
-        ? const Color.fromRGBO(30, 41, 59, 0.5)
-        : const Color.fromRGBO(255, 255, 255, 0.85);
+  static Color minicardOf(BuildContext context) => isDark(context)
+      ? const Color.fromRGBO(30, 41, 59, 0.5)
+      : const Color.fromRGBO(255, 255, 255, 0.85);
   static Color borderOf(BuildContext context) =>
       isDark(context) ? darkBorder : border;
+  static Color borderOfBorder(BuildContext context) =>
+      isDark(context) ? border : darkBorder;
+
+  static Color bgOfExpandOf(BuildContext context) =>
+      isDark(context) ? const Color(0xFF1E293B) : bgOfExpand;
 
   static Color textPrimaryOf(BuildContext context) =>
       isDark(context) ? darkTextPrimary : textPrimary;
+  static Color textPrimaryOfReverse(BuildContext context) =>
+      isDark(context) ? textPrimary : darkTextPrimary;
 
   static Color textSecondaryOf(BuildContext context) =>
       isDark(context) ? darkTextSecondary : textSecondary;
+
+  static Color textFieldBgOf(BuildContext context) =>
+      isDark(context) ? darkBackground.withAlpha(100) : textFieldBg;
+  static Color popupCardColorOf(BuildContext context) =>
+      isDark(context) ? textFieldBg : darkBackground;
 
   static ThemeData get lightTheme {
     final base = ThemeData.light(useMaterial3: true);

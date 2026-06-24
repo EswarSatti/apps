@@ -5,7 +5,107 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:image_picker/image_picker.dart';
+import '../theme/app_theme.dart';
+
 class SourcingActionService {
+  static Future<void> triggerPhotoSelection(
+    BuildContext context, {
+    Function(XFile)? onPhotoSelected,
+  }) async {
+    // await ensureStoragePermission(context);
+    if (!context.mounted) return;
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => Container(
+        decoration: BoxDecoration(
+          color: AppTheme.cardOf(context),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 12, bottom: 16),
+              child: Text(
+                'Select Source',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textPrimaryOf(context),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(LucideIcons.camera, color: Color(0xFFFBBF24)),
+              title: Text(
+                'Take a Photo',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.textPrimaryOf(context),
+                ),
+              ),
+              onTap: () async {
+                Navigator.of(sheetContext).pop();
+                try {
+                  final ImagePicker picker = ImagePicker();
+                  final XFile? photo = await picker.pickImage(
+                    source: ImageSource.camera,
+                    imageQuality: 85,
+                  );
+                  if (photo != null && context.mounted) {
+                    _showSnackBar(context, 'Photo picked: ${photo.name}');
+                    onPhotoSelected?.call(photo);
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    _showSnackBar(context, 'Error taking photo: $e');
+                  }
+                }
+              },
+            ),
+            ListTile(
+              leading: const Icon(LucideIcons.image, color: Color(0xFF3B82F6)),
+              title: Text(
+                'Choose from Gallery',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.textPrimaryOf(context),
+                ),
+              ),
+              onTap: () async {
+                Navigator.of(sheetContext).pop();
+                try {
+                  final ImagePicker picker = ImagePicker();
+                  final XFile? image = await picker.pickImage(
+                    source: ImageSource.gallery,
+                    imageQuality: 85,
+                  );
+                  if (image != null && context.mounted) {
+                    _showSnackBar(context, 'Image selected: ${image.name}');
+                    onPhotoSelected?.call(image);
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    _showSnackBar(context, 'Error selecting image: $e');
+                  }
+                }
+              },
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
+
   static Future<void> requestCorePermissions() async {
     final permissions = await _corePermissions();
     for (final permission in permissions) {
@@ -32,6 +132,18 @@ class SourcingActionService {
     );
   }
 
+  static Future<void> ensurePhonePermission(BuildContext context) async {
+    await _ensurePermission(
+      context,
+      permission: Permission.phone,
+      label: 'Phone Call',
+    );
+  }
+
+  static Future<void> ensureSmsPermission(BuildContext context) async {
+    await _ensurePermission(context, permission: Permission.sms, label: 'SMS');
+  }
+
   static Future<void> ensureStoragePermission(BuildContext context) async {
     final permissions = await _storagePermissions();
     var granted = false;
@@ -53,10 +165,30 @@ class SourcingActionService {
   }
 
   static Future<void> makeCall(BuildContext context, String phone) async {
+    // await ensurePhonePermission(context);
+    if (!context.mounted) return;
     await _launchUri(
       context,
       Uri(scheme: 'tel', path: _sanitizePhone(phone)),
       failureMessage: 'Unable to open the phone dialer.',
+    );
+  }
+
+  static Future<void> sendSms(
+    BuildContext context,
+    String phone, [
+    String message = '',
+  ]) async {
+    // await ensureSmsPermission(context);
+    if (!context.mounted) return;
+    await _launchUri(
+      context,
+      Uri(
+        scheme: 'sms',
+        path: _sanitizePhone(phone),
+        queryParameters: message.isNotEmpty ? {'body': message} : null,
+      ),
+      failureMessage: 'Unable to open the SMS app.',
     );
   }
 

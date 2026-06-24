@@ -11,55 +11,70 @@ class LogsStatsGrid extends StatelessWidget {
         "label": "Total Visits",
         "value": "3",
         "gradient": const [
-          Color(0xFF10B981),
-          Color(0xFF34D399),
-          Color(0xFF2DD4BF),
+          AppTheme.emerald500,
+          AppTheme.emerald500,
+          AppTheme.emerald500,
         ], // emerald to teal
-        "bgGradient": const [Color.fromARGB(255, 161, 219, 192), Color.fromARGB(128, 144, 184, 175)],
+        "bgGradient": const [
+          Color.fromARGB(255, 202, 243, 224),
+          Color.fromARGB(255, 202, 243, 224),
+        ],
         "borderColor": const Color(0xCCF1F5F9), // slate-100
       },
       {
         "label": "Checked Out",
         "value": "1",
         "gradient": const [
-          Color(0xFFF59E0B),
-          Color(0xFFFB923C),
-          Color(0xFFFBBF24),
-        ], // amber to orange
-        "bgGradient": const [Color.fromARGB(255, 196, 185, 142), Color.fromARGB(128, 194, 175, 152)],
+          AppTheme.amber500,
+          AppTheme.amber500,
+          AppTheme.amber500,
+        ], // amber to orangea
+        "bgGradient": const [
+          Color.fromARGB(255, 236, 226, 190),
+          Color.fromARGB(255, 236, 226, 190),
+        ],
         "borderColor": const Color(0xCCF1F5F9),
       },
       {
         "label": "Checked In",
         "value": "1",
         "gradient": const [
-          Color(0xFF3B82F6),
-          Color(0xFF38BDF8),
-          Color(0xFF22D3EE),
+          AppTheme.blue500,
+          AppTheme.blue500,
+          AppTheme.blue500,
         ], // blue to cyan
-        "bgGradient": const [Color.fromARGB(255, 154, 177, 208), Color.fromARGB(128, 151, 177, 194)],
+        "bgGradient": const [
+          Color.fromARGB(255, 189, 212, 243),
+          Color.fromARGB(255, 189, 212, 243),
+        ],
         "borderColor": const Color(0xCCF1F5F9),
       },
       {
         "label": "No Shows",
         "value": "1",
         "gradient": const [
-          Color(0xFFF43F5E),
-          Color(0xFFF87171),
-          Color(0xFFF472B6),
+          AppTheme.rose500,
+          AppTheme.rose500,
+          AppTheme.rose500,
         ], // rose to pink
-        "bgGradient": const [Color.fromARGB(255, 196, 139, 143), Color.fromARGB(255, 196, 139, 143)],
+        "bgGradient": const [
+          Color.fromARGB(255, 235, 208, 210),
+          Color.fromARGB(255, 235, 208, 210),
+        ],
         "borderColor": const Color(0xCCF1F5F9),
       },
       {
         "label": "Follow-ups",
         "value": "2",
         "gradient": const [
-          Color(0xFF8B5CF6),
-          Color(0xFFC084FC),
-          Color(0xFFE879F9),
+          AppTheme.partnerTypeAssociates,
+          AppTheme.partnerTypeAssociates,
+          AppTheme.partnerTypeAssociates,
         ], // violet to fuchsia
-        "bgGradient": const [Color.fromARGB(255, 165, 156, 211), Color.fromARGB(128, 197, 172, 222)],
+        "bgGradient": const [
+          Color.fromARGB(255, 213, 206, 250),
+          Color.fromARGB(255, 213, 206, 250),
+        ],
         "borderColor": const Color(0xCCF1F5F9),
       },
     ];
@@ -136,7 +151,7 @@ class LogsStatsGrid extends StatelessWidget {
           Text(
             stat["label"] as String,
             textAlign: TextAlign.center,
-            style:  TextStyle(
+            style: TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w500,
               color: AppTheme.textPrimaryOf(context), // slate-500
